@@ -8,5 +8,15 @@
     "modelScale": "0.5 0.5 0.5",
     "description": "UnityやC#を使った制作を体験できます。展示作品も触ってみてください。",
     "nextHint": "次は展示作品コーナーへ！"
+  },
+  "work-01": {
+    "targetIndex": 1,
+    "category": "学生作品",
+    "title": "オリジナル作品展示",
+    "boardImg": "./assets/boards/work01-board.png",
+    "model": "",
+    "modelScale": "0.5 0.5 0.5",
+    "description": "制作のポイントや使用ツールを紹介しています。ぜひ近くでご覧ください。",
+    "nextHint": "他の展示作品も見てみよう！"
   }
 }
