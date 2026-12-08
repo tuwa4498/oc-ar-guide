@@ -1,0 +1,12 @@
+{
+  "game-dev": {
+    "targetIndex": 0,
+    "category": "実習ブース",
+    "title": "ゲーム開発実習ブース",
+    "boardImg": "./assets/boards/sample-board.png",
+    "model": "",
+    "modelScale": "0.5 0.5 0.5",
+    "description": "UnityやC#を使った制作を体験できます。展示作品も触ってみてください。",
+    "nextHint": "次は展示作品コーナーへ！"
+  }
+}

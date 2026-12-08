@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>オープンキャンパス ARガイド</title>
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        font-family: sans-serif;
+      }
+      #info-panel {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        z-index: 10;
+        background: rgba(20, 24, 32, 0.9);
+        color: #fff;
+        padding: 14px 16px;
+        border-radius: 12px;
+        backdrop-filter: blur(6px);
+      }
+      #category {
+        font-size: 12px;
+        opacity: 0.8;
+      }
+      #title {
+        margin: 4px 0 6px;
+        font-size: 18px;
+        font-weight: bold;
+      }
+      #description {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      #next-hint {
+        margin-top: 8px;
+        font-size: 12px;
+        color: #8be9fd;
+      }
+    </style>
+  </head>
+  <body>
+    <a-scene
+      id="ar-scene"
+      mindar-image="imageTargetSrc: ./targets.mind; autoStart: false; uiScanning: yes;"
+      color-space="sRGB"
+      renderer="colorManagement: true, physicallyCorrectLights"
+      vr-mode-ui="enabled: false"
+      device-orientation-permission-ui="enabled: false"
+    >
+      <a-assets id="ar-assets"></a-assets>
+
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+      <a-entity id="target-0" mindar-image-target="targetIndex: 0">
+        <a-plane
+          id="ar-board"
+          position="0 0.55 0"
+          width="1"
+          height="0.6"
+          visible="false"
+        ></a-plane>
+        <a-entity id="ar-model-container" position="0 0 0.05"></a-entity>
+      </a-entity>
+    </a-scene>
+
+    <div id="info-panel">
+      <div id="category">読み込み中...</div>
+      <div id="title">ARガイド準備中</div>
+      <p id="description">カメラを許可して、ブースのマーカーにかざしてください。</p>
+      <div id="next-hint"></div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
