@@ -103,31 +103,34 @@
       vr-mode-ui="enabled: false"
       device-orientation-permission-ui="enabled: false"
     >
-      <a-assets id="ar-assets"></a-assets>
+      <a-assets id="ar-assets">
+        <img id="board-texture-img" crossorigin="anonymous" />
+      </a-assets>
 
       <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
       <a-entity id="target-0" mindar-image-target="targetIndex: 0">
-        <!-- マーカーの上に浮かぶ3Dボード（初期状態は非表示） -->
+        <!-- マーカー正面・見やすい位置に配置した3Dボード -->
         <a-plane
           id="ar-3d-board"
-          position="0 0.65 0.05"
-          width="1.4"
-          height="0.45"
+          position="0 0.25 0.1"
+          width="1.2"
+          height="0.4"
           visible="false"
-          material="shader: flat; transparent: true;"
+          material="shader: flat; side: double; transparent: true;"
         ></a-plane>
 
         <!-- spots.json の boardImg 用ボード（必要な場合） -->
         <a-plane
           id="ar-board"
-          position="0 0.1 0.05"
+          position="0 -0.25 0.1"
           width="1.2"
           height="0.7"
           visible="false"
+          material="shader: flat; side: double; transparent: true;"
         ></a-plane>
 
-        <a-entity id="ar-model-container" position="0 0 0.08"></a-entity>
+        <a-entity id="ar-model-container" position="0 0 0.12"></a-entity>
       </a-entity>
     </a-scene>
 

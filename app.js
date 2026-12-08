@@ -5,6 +5,7 @@ window.addEventListener("DOMContentLoaded", async () => {
   const descEl = document.getElementById("description");
   const hintEl = document.getElementById("next-hint");
   const board3dEl = document.getElementById("ar-3d-board");
+  const boardTextureImg = document.getElementById("board-texture-img");
   const boardEl = document.getElementById("ar-board");
   const modelContainer = document.getElementById("ar-model-container");
   const sceneEl = document.getElementById("ar-scene");
@@ -20,40 +21,42 @@ window.addEventListener("DOMContentLoaded", async () => {
     statusBanner.textContent = "";
   }
 
-  // 3Dボード用の文字テクスチャを生成する関数
-  function createBoardTexture(text) {
+  // 3Dボード用の文字テクスチャを <img> にセットする関数
+  function applyBoardText(text) {
     const canvas = document.createElement("canvas");
     canvas.width = 1024;
     canvas.height = 320;
     const ctx = canvas.getContext("2d");
 
-    // 角丸背景
-    const radius = 36;
-    ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
-    ctx.beginPath();
-    ctx.roundRect(12, 12, canvas.width - 24, canvas.height - 24, radius);
-    ctx.fill();
+    ctx.fillStyle = "rgba(15, 23, 42, 0.95)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // 枠線
-    ctx.lineWidth = 8;
+    ctx.lineWidth = 14;
     ctx.strokeStyle = "#38bdf8";
-    ctx.stroke();
+    ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
 
-    // 文字描画
     ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 72px sans-serif";
+    ctx.font = "bold 76px sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 4);
+    ctx.fillText(text, canvas.width / 2, canvas.height / 2);
 
-    return canvas.toDataURL("image/png");
+    const dataUrl = canvas.toDataURL("image/png");
+
+    if (boardTextureImg && board3dEl) {
+      boardTextureImg.onload = () => {
+        board3dEl.setAttribute("material", {
+          src: "#board-texture-img",
+          shader: "flat",
+          side: "double",
+          transparent: true
+        });
+      };
+      boardTextureImg.src = dataUrl;
+    }
   }
 
-  // 3Dボードに「読み取れてるよ！」をセット
-  if (board3dEl) {
-    const dataUrl = createBoardTexture("読み取れてるよ！");
-    board3dEl.setAttribute("src", dataUrl);
-  }
+  applyBoardText("読み取れてるよ！");
 
   window.addEventListener("error", (e) => {
     showStatus(`エラー: ${e.message || "読み込みに失敗しました"}`, true);
