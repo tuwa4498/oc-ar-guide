@@ -4,9 +4,11 @@ window.addEventListener("DOMContentLoaded", async () => {
   const titleEl = document.getElementById("title");
   const descEl = document.getElementById("description");
   const hintEl = document.getElementById("next-hint");
+  const board3dEl = document.getElementById("ar-3d-board");
   const boardEl = document.getElementById("ar-board");
   const modelContainer = document.getElementById("ar-model-container");
   const sceneEl = document.getElementById("ar-scene");
+  const target0El = document.getElementById("target-0");
 
   function showStatus(msg, isError = false) {
     statusBanner.textContent = msg;
@@ -16,6 +18,41 @@ window.addEventListener("DOMContentLoaded", async () => {
   function hideStatus() {
     statusBanner.className = "";
     statusBanner.textContent = "";
+  }
+
+  // 3Dボード用の文字テクスチャを生成する関数
+  function createBoardTexture(text) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1024;
+    canvas.height = 320;
+    const ctx = canvas.getContext("2d");
+
+    // 角丸背景
+    const radius = 36;
+    ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+    ctx.beginPath();
+    ctx.roundRect(12, 12, canvas.width - 24, canvas.height - 24, radius);
+    ctx.fill();
+
+    // 枠線
+    ctx.lineWidth = 8;
+    ctx.strokeStyle = "#38bdf8";
+    ctx.stroke();
+
+    // 文字描画
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 72px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 4);
+
+    return canvas.toDataURL("image/png");
+  }
+
+  // 3Dボードに「読み取れてるよ！」をセット
+  if (board3dEl) {
+    const dataUrl = createBoardTexture("読み取れてるよ！");
+    board3dEl.setAttribute("src", dataUrl);
   }
 
   window.addEventListener("error", (e) => {
@@ -68,42 +105,21 @@ window.addEventListener("DOMContentLoaded", async () => {
     showStatus(`spots.json 読み込みエラー: ${err.message}`, true);
   }
 
-  // targets.mind の存在確認
-  const hasTargets = await fileExists("./targets.mind");
-  if (!hasTargets) {
-    showStatus(
-      "targets.mind がまだリポジトリにありません。カメラ起動テストのみ行います。",
-      false
-    );
-  }
+  // マーカー認識時・ロスト時に3Dボードを切り替える
+  if (target0El && board3dEl) {
+    target0El.addEventListener("targetFound", () => {
+      board3dEl.setAttribute("visible", "true");
+      showStatus("マーカーを認識しました！", false);
+    });
 
-  sceneEl.addEventListener("arReady", () => {
-    if (hasTargets) {
+    target0El.addEventListener("targetLost", () => {
+      board3dEl.setAttribute("visible", "false");
       hideStatus();
-    }
-  });
+    });
+  }
 
   sceneEl.addEventListener("arError", (e) => {
     const detail = e.detail?.error || "カメラまたはARの起動に失敗しました";
     showStatus(`AR起動エラー: ${detail}`, true);
   });
-
-  // 起動後しばらくしても video ストリームが無い場合は getUserMedia を直接確認
-  setTimeout(async () => {
-    const videoEl = document.querySelector("video");
-    if (!videoEl || !videoEl.srcObject) {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: "environment" } },
-          audio: false
-        });
-        stream.getTracks().forEach((t) => t.stop());
-      } catch (err) {
-        showStatus(
-          `カメラ取得エラー (${err.name}): ブラウザのカメラ許可とHTTPS接続を確認してください。`,
-          true
-        );
-      }
-    }
-  }, 2500);
 });

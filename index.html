@@ -93,7 +93,7 @@
     </style>
   </head>
   <body>
-    <div id="status-banner" class="info">カメラを起動しています...</div>
+    <div id="status-banner"></div>
 
     <a-scene
       id="ar-scene"
@@ -108,14 +108,26 @@
       <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
       <a-entity id="target-0" mindar-image-target="targetIndex: 0">
+        <!-- マーカーの上に浮かぶ3Dボード（初期状態は非表示） -->
+        <a-plane
+          id="ar-3d-board"
+          position="0 0.65 0.05"
+          width="1.4"
+          height="0.45"
+          visible="false"
+          material="shader: flat; transparent: true;"
+        ></a-plane>
+
+        <!-- spots.json の boardImg 用ボード（必要な場合） -->
         <a-plane
           id="ar-board"
-          position="0 0.55 0"
-          width="1"
-          height="0.6"
+          position="0 0.1 0.05"
+          width="1.2"
+          height="0.7"
           visible="false"
         ></a-plane>
-        <a-entity id="ar-model-container" position="0 0 0.05"></a-entity>
+
+        <a-entity id="ar-model-container" position="0 0 0.08"></a-entity>
       </a-entity>
     </a-scene>
 
